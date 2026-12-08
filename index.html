@@ -375,6 +375,35 @@
       background: transparent;
       color: var(--text-main);
     }
+    /* リサイズ用ドラッグバー */
+    .resizer-v {
+      width: 5px;
+      background: transparent;
+      cursor: col-resize;
+      flex-shrink: 0;
+      z-index: 10;
+      transition: background 0.15s;
+    }
+    .resizer-v:hover, .resizer-v.dragging {
+      background: var(--accent);
+    }
+    .resizer-h {
+      height: 5px;
+      background: transparent;
+      cursor: row-resize;
+      flex-shrink: 0;
+      z-index: 10;
+      transition: background 0.15s;
+    }
+    .resizer-h:hover, .resizer-h.dragging {
+      background: var(--accent);
+    }
+    /* 右ペインの上下分割用調整 */
+    .right-section + .right-section {
+      border-top: none;
+    }
+
+
   </style>
 </head>
 <body>
@@ -395,6 +424,9 @@
       <ul class="plot-list" id="plotList"></ul>
       <div class="add-box"><button onclick="addPlotItem()">＋ 流れを追加</button></div>
     </aside>
+
+    <div class="resizer-v" id="resizerLeft"></div>
+
 
     <main class="pane-center">
       <div class="converter-bar">
@@ -433,6 +465,8 @@
 
         </div>
 
+        <div class="resizer-v" id="resizerCenterSplit"></div>
+
         <div class="output-pane" id="outputPane">
           <div style="color: var(--text-muted); font-size: 12px; text-align: center; margin-top: 40px;">
             「⇒ 変換」を押すとクリスタ用データがページ別に出力されます
@@ -441,11 +475,16 @@
       </div>
     </main>
 
+    <div class="resizer-v" id="resizerRight"></div>
+
+
     <aside class="pane-right">
       <div class="right-section" style="flex: 1.2;">
         <div class="pane-header"><span>登場キャラクター</span><button onclick="addCharacter()">＋ 追加</button></div>
         <div class="char-list" id="charList"></div>
       </div>
+      <div class="resizer-h" id="resizerRightH"></div>
+
       <div class="right-section" style="flex: 1;">
         <div class="pane-header"><span>ちょっとしたメモ・設定</span></div>
         <textarea id="freeMemo" class="memo-area" placeholder="世界観、伏線、コマ割りのメモなど..."></textarea>
