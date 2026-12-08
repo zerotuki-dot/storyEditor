@@ -420,7 +420,11 @@
 
   <div class="workspace">
     <aside class="pane-left">
-      <div class="pane-header"><span>シナリオの流れ</span></div>
+            <div class="pane-header">
+        <span>シナリオの流れ</span>
+        <button onclick="sendPlotsToDraft()" title="全プロットを下書きへ送る">⇒ 下書きへ</button>
+      </div>
+
       <ul class="plot-list" id="plotList"></ul>
       <div class="add-box"><button onclick="addPlotItem()">＋ 流れを追加</button></div>
     </aside>
@@ -540,7 +544,52 @@ function init() {
   allSpreadEl.checked = !!appData.allSpread;
   spreadTagEl.value = appData.spreadTag || '<M>';
   applyDarkMode(appData.darkMode);
-  renderPlots();
+  function renderPlots() {
+  plotListEl.innerHTML = '';
+  appData.plots.forEach((text, index) => {
+    const li = document.createElement('li');
+    li.className = 'plot-item';
+
+    const bullet = document.createElement('span');
+    bullet.className = 'plot-bullet';
+    bullet.textContent = '・';
+
+    const textarea = document.createElement('textarea');
+    textarea.className = 'plot-text';
+    textarea.rows = 1;
+    textarea.value = text;
+    textarea.placeholder = 'シーンの流れを入力...';
+    textarea.addEventListener('input', (e) => {
+      appData.plots[index] = e.target.value;
+      autoResize(e.target);
+      saveData();
+    });
+
+    const sendBtn = document.createElement('button');
+    sendBtn.className = 'btn-del';
+    sendBtn.textContent = '→';
+    sendBtn.title = 'この項目を下書きへ追加';
+    sendBtn.onclick = () => sendSinglePlotToDraft(index);
+
+    const delBtn = document.createElement('button');
+    delBtn.className = 'btn-del';
+    delBtn.textContent = '×';
+    delBtn.title = '削除';
+    delBtn.onclick = () => {
+      appData.plots.splice(index, 1);
+      renderPlots();
+      saveData();
+    };
+
+    li.appendChild(bullet);
+    li.appendChild(textarea);
+    li.appendChild(sendBtn);
+    li.appendChild(delBtn);
+    plotListEl.appendChild(li);
+    autoResize(textarea);
+  });
+}
+
   renderCharacters();
   updateCharCount();
   convertName();
@@ -634,6 +683,40 @@ function addPlotItem() {
   renderPlots(); saveData();
   const inputs = plotListEl.querySelectorAll('.plot-text');
   if (inputs.length > 0) inputs[inputs.length - 1].focus();
+}
+// プロット全体を練習書き（下書き）へ送る
+function sendPlotsToDraft() {
+  const validPlots = appData.plots.map(p => p.trim()).filter(Boolean);
+  if (validPlots.length === 0) return alert('移動するシナリオの流れが入力されていません。');
+
+  const prefix = commentCharEl.value || '’';
+  // 項目ごとにコメント記号を付け、空行を挟んでセリフを書き込める形に整形
+  const formatted = validPlots.map(p => `${prefix} ${p}\n`).join('\n\n');
+
+  const current = draftEl.value.replace(/\s+$/, '');
+  draftEl.value = current ? `${current}\n\n\n${formatted}` : formatted;
+
+  switchTab('draft');
+  updateCharCount();
+  saveData();
+  draftEl.focus();
+}
+
+// プロット1項目だけを練習書き（下書き）へ追加する
+function sendSinglePlotToDraft(index) {
+  const text = (appData.plots[index] || '').trim();
+  if (!text) return;
+
+  const prefix = commentCharEl.value || '’';
+  const formatted = `${prefix} ${text}\n`;
+
+  const current = draftEl.value.replace(/\s+$/, '');
+  draftEl.value = current ? `${current}\n\n${formatted}` : formatted;
+
+  switchTab('draft');
+  updateCharCount();
+  saveData();
+  draftEl.focus();
 }
 
 function renderCharacters() {
