@@ -18,6 +18,7 @@
       --danger: #ef4444;
       --page-badge: #e0f2fe;
       --page-badge-text: #0369a1;
+      --draft-bg: #fffbeb;
     }
 
     body.dark-mode {
@@ -33,13 +34,10 @@
       --danger: #f87171;
       --page-badge: #1e3a5f;
       --page-badge-text: #93c5fd;
+      --draft-bg: #222018;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
@@ -52,7 +50,6 @@
       transition: background-color 0.2s, color 0.2s;
     }
 
-    /* ヘッダー */
     header {
       height: 48px;
       border-bottom: 1px solid var(--border-color);
@@ -93,9 +90,7 @@
       transition: all 0.15s;
     }
 
-    button:hover {
-      border-color: var(--accent);
-    }
+    button:hover { border-color: var(--accent); }
 
     button.primary {
       background: var(--accent);
@@ -104,11 +99,8 @@
       font-weight: bold;
     }
 
-    button.primary:hover {
-      background: var(--accent-hover);
-    }
+    button.primary:hover { background: var(--accent-hover); }
 
-    /* 3カラムワークスペース */
     .workspace {
       display: flex;
       flex: 1;
@@ -116,7 +108,7 @@
       overflow: hidden;
     }
 
-    /* 左ペイン：シナリオの流れ */
+    /* 左ペイン */
     .pane-left {
       width: 250px;
       background: var(--bg-side);
@@ -127,7 +119,7 @@
     }
 
     .pane-header {
-      padding: 10px 12px;
+      padding: 8px 12px;
       font-size: 12px;
       font-weight: bold;
       color: var(--text-muted);
@@ -135,14 +127,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      min-height: 36px;
     }
 
-    .plot-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 8px;
-      list-style: none;
-    }
+    .plot-list { flex: 1; overflow-y: auto; padding: 8px; list-style: none; }
 
     .plot-item {
       display: flex;
@@ -155,12 +143,7 @@
       border: 1px solid var(--border-color);
     }
 
-    .plot-bullet {
-      color: var(--accent);
-      font-weight: bold;
-      line-height: 1.4;
-      user-select: none;
-    }
+    .plot-bullet { color: var(--accent); font-weight: bold; line-height: 1.4; user-select: none; }
 
     .plot-text {
       flex: 1;
@@ -176,30 +159,12 @@
       overflow: hidden;
     }
 
-    .btn-del {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      padding: 0 4px;
-      font-size: 14px;
-    }
+    .btn-del { border: none; background: transparent; color: var(--text-muted); padding: 0 4px; font-size: 14px; }
+    .btn-del:hover { color: var(--danger); }
+    .add-box { padding: 8px; border-top: 1px solid var(--border-color); }
+    .add-box button { width: 100%; padding: 6px; font-weight: bold; }
 
-    .btn-del:hover {
-      color: var(--danger);
-    }
-
-    .add-box {
-      padding: 8px;
-      border-top: 1px solid var(--border-color);
-    }
-
-    .add-box button {
-      width: 100%;
-      padding: 6px;
-      font-weight: bold;
-    }
-
-    /* 中央ペイン：ネームチェンジャー統合エディタ */
+    /* 中央ペイン */
     .pane-center {
       flex: 1;
       display: flex;
@@ -208,7 +173,6 @@
       min-width: 440px;
     }
 
-    /* ネーム変換設定バー */
     .converter-bar {
       padding: 8px 14px;
       background: var(--bg-side);
@@ -220,11 +184,7 @@
       font-size: 12px;
     }
 
-    .control-group {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .control-group { display: flex; align-items: center; gap: 4px; }
 
     .control-group input[type="number"],
     .control-group input[type="text"] {
@@ -237,13 +197,8 @@
       text-align: center;
     }
 
-    .control-group input[type="number"] {
-      width: 52px;
-    }
-
-    .control-group input[type="text"] {
-      width: 44px;
-    }
+    .control-group input[type="number"] { width: 52px; }
+    .control-group input[type="text"] { width: 44px; }
 
     .help-tip {
       font-size: 11px;
@@ -253,12 +208,7 @@
       background: var(--bg-main);
     }
 
-    /* 中央の2分割エリア（INPUT / OUTPUT） */
-    .editor-split {
-      display: flex;
-      flex: 1;
-      overflow: hidden;
-    }
+    .editor-split { display: flex; flex: 1; overflow: hidden; }
 
     .input-pane {
       flex: 1.1;
@@ -266,6 +216,51 @@
       flex-direction: column;
       border-right: 1px solid var(--border-color);
     }
+
+    /* タブバー */
+    .tab-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-side);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 8px;
+      height: 36px;
+    }
+
+    .tab-buttons { display: flex; height: 100%; gap: 4px; }
+
+    .tab-btn {
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: bold;
+      padding: 0 12px;
+      height: 100%;
+    }
+
+    .tab-btn.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--bg-main);
+    }
+
+    /* 練習書きアクションバー */
+    .draft-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      background: var(--draft-bg);
+      border-bottom: 1px solid var(--border-color);
+      font-size: 11.5px;
+      gap: 8px;
+    }
+
+    .draft-bar.visible { display: flex; }
+    .draft-actions { display: flex; gap: 6px; }
 
     .editor-area {
       flex: 1;
@@ -280,6 +275,9 @@
       background: var(--bg-main);
       color: var(--text-main);
     }
+
+    .editor-area.is-draft { background: var(--draft-bg); }
+    .hidden { display: none !important; }
 
     .output-pane {
       flex: 0.9;
@@ -301,11 +299,7 @@
       gap: 6px;
     }
 
-    .page-card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
+    .page-card-header { display: flex; justify-content: space-between; align-items: center; }
 
     .page-badge {
       background: var(--page-badge);
@@ -330,7 +324,7 @@
       font-family: inherit;
     }
 
-    /* 右ペイン：登場キャラ＆メモ */
+    /* 右ペイン */
     .pane-right {
       width: 260px;
       background: var(--bg-side);
@@ -340,22 +334,9 @@
       flex-shrink: 0;
     }
 
-    .right-section {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .right-section + .right-section {
-      border-top: 1px solid var(--border-color);
-    }
-
-    .char-list {
-      flex: 1;
-      overflow-y: auto;
-      padding: 8px;
-    }
+    .right-section { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+    .right-section + .right-section { border-top: 1px solid var(--border-color); }
+    .char-list { flex: 1; overflow-y: auto; padding: 8px; }
 
     .char-card {
       background: var(--bg-card);
@@ -365,22 +346,8 @@
       margin-bottom: 6px;
     }
 
-    .char-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 3px;
-    }
-
-    .char-name {
-      font-weight: bold;
-      font-size: 12.5px;
-      border: none;
-      outline: none;
-      width: 100%;
-      background: transparent;
-      color: var(--text-main);
-    }
+    .char-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
+    .char-name { font-weight: bold; font-size: 12.5px; border: none; outline: none; width: 100%; background: transparent; color: var(--text-main); }
 
     .char-desc {
       width: 100%;
@@ -423,48 +390,49 @@
   </header>
 
   <div class="workspace">
-    <!-- 左側：大まかなシナリオの流れ -->
     <aside class="pane-left">
-      <div class="pane-header">
-        <span>シナリオの流れ</span>
-      </div>
+      <div class="pane-header"><span>シナリオの流れ</span></div>
       <ul class="plot-list" id="plotList"></ul>
-      <div class="add-box">
-        <button onclick="addPlotItem()">＋ 流れを追加</button>
-      </div>
+      <div class="add-box"><button onclick="addPlotItem()">＋ 流れを追加</button></div>
     </aside>
 
-    <!-- 中央：ストーリーエディタ（ネームチェンジャー仕様） -->
     <main class="pane-center">
       <div class="converter-bar">
-        <div class="control-group">
-          <label>開始P:</label>
-          <input type="number" id="startPage" value="1" min="1">
-        </div>
-        <div class="control-group">
-          <label>コメント記号:</label>
-          <input type="text" id="commentChar" value="’">
-        </div>
-        <div class="control-group">
-          <label><input type="checkbox" id="allSpread"> 全頁見開</label>
-        </div>
-        <div class="control-group">
-          <label>見開タグ:</label>
-          <input type="text" id="spreadTag" value="<M>">
-        </div>
+        <div class="control-group"><label>開始P:</label><input type="number" id="startPage" value="1" min="1"></div>
+        <div class="control-group"><label>コメント記号:</label><input type="text" id="commentChar" value="’"></div>
+        <div class="control-group"><label><input type="checkbox" id="allSpread"> 全頁見開</label></div>
+        <div class="control-group"><label>見開タグ:</label><input type="text" id="spreadTag" value="<M>"></div>
         <button class="primary" onclick="convertName()">⇒ 変換</button>
       </div>
+
       <div class="help-tip">
         ※ <strong>2連続改行（1行空け）</strong>＝次のセリフ ／ <strong>3連続改行（2行空け）</strong>＝改ページ ／ 行頭にコメント記号で出力除外
       </div>
+
       <div class="editor-split">
         <div class="input-pane">
-          <div class="pane-header">
-            <span>INPUT（ネーム入力）</span>
-            <span id="charCount">0 文字</span>
+          <div class="tab-header">
+                      <div class="tab-buttons">
+            <button id="tabDraftBtn" class="tab-btn active" onclick="switchTab('draft')">練習書き（下書き）</button>
+            <button id="tabMainBtn" class="tab-btn" onclick="switchTab('main')">本番ネーム</button>
           </div>
-          <textarea id="mainEditor" class="editor-area" placeholder="’1ページ目のト書きやコメント（出力されません）&#10;セリフ1行目&#10;&#10;2つ目のセリフ&#10;&#10;&#10;’2ページ目（2行空けで改ページ）&#10;次のページのセリフ"></textarea>
+
+            <span id="charCount" style="font-size: 11.5px; color: var(--text-muted);">0 文字</span>
+          </div>
+
+                    <div id="draftActionBar" class="draft-bar visible">
+            <span>自由なセリフ出し・掛け合い練習用</span>
+            <div class="draft-actions">
+              <button class="primary" onclick="moveDraftToMain('append')">⇒ 本番末尾に追加して変換</button>
+              <button onclick="moveDraftToMain('replace')">上書き移動</button>
+            </div>
+          </div>
+
+          <textarea id="draftEditor" class="editor-area is-draft" placeholder="ここは練習書き（下書き）スペースです。&#10;思いついたセリフや掛け合いを自由に書いて、上の「⇒ 本番末尾に追加して変換」で本番ネームへ移せます。"></textarea>
+          <textarea id="mainEditor" class="editor-area hidden" placeholder="’1ページ目のコメント（出力されません）&#10;セリフ1行目&#10;&#10;2つ目のセリフ&#10;&#10;&#10;’2ページ目（2行空けで改ページ）&#10;次のページのセリフ"></textarea>
+
         </div>
+
         <div class="output-pane" id="outputPane">
           <div style="color: var(--text-muted); font-size: 12px; text-align: center; margin-top: 40px;">
             「⇒ 変換」を押すとクリスタ用データがページ別に出力されます
@@ -473,26 +441,21 @@
       </div>
     </main>
 
-    <!-- 右側：登場キャラ名とメモ -->
     <aside class="pane-right">
       <div class="right-section" style="flex: 1.2;">
-        <div class="pane-header">
-          <span>登場キャラクター</span>
-          <button onclick="addCharacter()">＋ 追加</button>
-        </div>
+        <div class="pane-header"><span>登場キャラクター</span><button onclick="addCharacter()">＋ 追加</button></div>
         <div class="char-list" id="charList"></div>
       </div>
       <div class="right-section" style="flex: 1;">
-        <div class="pane-header">
-          <span>ちょっとしたメモ・設定</span>
-        </div>
+        <div class="pane-header"><span>ちょっとしたメモ・設定</span></div>
         <textarea id="freeMemo" class="memo-area" placeholder="世界観、伏線、コマ割りのメモなど..."></textarea>
       </div>
     </aside>
   </div>
 
   <script>
-const STORAGE_KEY = 'manga_name_story_editor_v1';
+const STORAGE_KEY = 'manga_name_story_editor_v2';
+let activeTab = 'main';
 
 let appData = {
   title: '無題のネーム',
@@ -501,22 +464,17 @@ let appData = {
   commentChar: '’',
   allSpread: false,
   spreadTag: '<M>',
-  plots: [
-    '【導入】主人公の日常と小さな違和感',
-    '【展開】事件の発生・目的が決まる',
-    '【山場】最大のピンチと決断',
-    '【結末】解決と余韻'
-  ],
+  plots: ['【導入】主人公の日常と小さな違和感', '【展開】事件の発生・目的が決まる', '【山場】最大のピンチと決断', '【結末】解決と余韻'],
   body: '',
-  characters: [
-    { name: '主人公', desc: '性格・口調・一人称などのメモ' }
-  ],
+  draftBody: '',
+  characters: [{ name: '主人公', desc: '性格・口調・一人称などのメモ' }],
   memo: ''
 };
 
 const titleEl = document.getElementById('storyTitle');
 const plotListEl = document.getElementById('plotList');
 const editorEl = document.getElementById('mainEditor');
+const draftEl = document.getElementById('draftEditor');
 const charListEl = document.getElementById('charList');
 const memoEl = document.getElementById('freeMemo');
 const charCountEl = document.getElementById('charCount');
@@ -530,16 +488,13 @@ const allSpreadEl = document.getElementById('allSpread');
 const spreadTagEl = document.getElementById('spreadTag');
 
 function init() {
-  const saved = localStorage.getItem(STORAGE_KEY);
+  const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('manga_name_story_editor_v1');
   if (saved) {
-    try {
-      appData = { ...appData, ...JSON.parse(saved) };
-    } catch (e) {
-      console.error('読み込みエラー', e);
-    }
+    try { appData = { ...appData, ...JSON.parse(saved) }; } catch (e) {}
   }
   titleEl.value = appData.title || '';
   editorEl.value = appData.body || '';
+  draftEl.value = appData.draftBody || '';
   memoEl.value = appData.memo || '';
   startPageEl.value = appData.startPage || 1;
   commentCharEl.value = appData.commentChar ?? '’';
@@ -552,14 +507,38 @@ function init() {
   convertName();
 }
 
-function applyDarkMode(isDark) {
-  if (isDark) {
-    document.body.classList.add('dark-mode');
-    themeToggleBtn.textContent = '☀️ ライトモード';
+function switchTab(tab) {
+  activeTab = tab;
+  const isMain = tab === 'main';
+  document.getElementById('tabMainBtn').classList.toggle('active', isMain);
+  document.getElementById('tabDraftBtn').classList.toggle('active', !isMain);
+  document.getElementById('draftActionBar').classList.toggle('visible', !isMain);
+  editorEl.classList.toggle('hidden', !isMain);
+  draftEl.classList.toggle('hidden', isMain);
+  updateCharCount();
+}
+
+function moveDraftToMain(mode) {
+  const draftText = draftEl.value.trim();
+  if (!draftText) return alert('練習書きにテキストが入力されていません。');
+  if (mode === 'replace') {
+    if (editorEl.value.trim() && !confirm('本番ネームの内容を上書きして置き換えますか？')) return;
+    editorEl.value = draftText;
   } else {
-    document.body.classList.remove('dark-mode');
-    themeToggleBtn.textContent = '🌙 ダークモード';
+    const current = editorEl.value.replace(/\s+$/, '');
+    editorEl.value = current ? `${current}\n\n\n${draftText}` : draftText;
   }
+  if (confirm('移動した練習書きの内容をクリアしますか？（キャンセルで残します）')) {
+    draftEl.value = '';
+  }
+  switchTab('main');
+  updateCharCount();
+  convertName();
+}
+
+function applyDarkMode(isDark) {
+  document.body.classList.toggle('dark-mode', isDark);
+  themeToggleBtn.textContent = isDark ? '☀️ ライトモード' : '🌙 ダークモード';
 }
 
 function toggleDarkMode() {
@@ -571,6 +550,7 @@ function toggleDarkMode() {
 function saveData() {
   appData.title = titleEl.value;
   appData.body = editorEl.value;
+  appData.draftBody = draftEl.value;
   appData.memo = memoEl.value;
   appData.startPage = parseInt(startPageEl.value, 10) || 1;
   appData.commentChar = commentCharEl.value;
@@ -599,22 +579,12 @@ function renderPlots() {
     textarea.rows = 1;
     textarea.value = text;
     textarea.placeholder = 'シーンの流れを入力...';
-    textarea.addEventListener('input', (e) => {
-      appData.plots[index] = e.target.value;
-      autoResize(e.target);
-      saveData();
-    });
+    textarea.addEventListener('input', (e) => { appData.plots[index] = e.target.value; autoResize(e.target); saveData(); });
     const delBtn = document.createElement('button');
     delBtn.className = 'btn-del';
     delBtn.textContent = '×';
-    delBtn.onclick = () => {
-      appData.plots.splice(index, 1);
-      renderPlots();
-      saveData();
-    };
-    li.appendChild(bullet);
-    li.appendChild(textarea);
-    li.appendChild(delBtn);
+    delBtn.onclick = () => { appData.plots.splice(index, 1); renderPlots(); saveData(); };
+    li.appendChild(bullet); li.appendChild(textarea); li.appendChild(delBtn);
     plotListEl.appendChild(li);
     autoResize(textarea);
   });
@@ -622,8 +592,7 @@ function renderPlots() {
 
 function addPlotItem() {
   appData.plots.push('');
-  renderPlots();
-  saveData();
+  renderPlots(); saveData();
   const inputs = plotListEl.querySelectorAll('.plot-text');
   if (inputs.length > 0) inputs[inputs.length - 1].focus();
 }
@@ -640,31 +609,18 @@ function renderCharacters() {
     nameInput.className = 'char-name';
     nameInput.value = char.name;
     nameInput.placeholder = 'キャラ名';
-    nameInput.addEventListener('input', (e) => {
-      appData.characters[index].name = e.target.value;
-      saveData();
-    });
+    nameInput.addEventListener('input', (e) => { appData.characters[index].name = e.target.value; saveData(); });
     const delBtn = document.createElement('button');
     delBtn.className = 'btn-del';
     delBtn.textContent = '×';
-    delBtn.onclick = () => {
-      appData.characters.splice(index, 1);
-      renderCharacters();
-      saveData();
-    };
-    header.appendChild(nameInput);
-    header.appendChild(delBtn);
+    delBtn.onclick = () => { appData.characters.splice(index, 1); renderCharacters(); saveData(); };
+    header.appendChild(nameInput); header.appendChild(delBtn);
     const descInput = document.createElement('textarea');
     descInput.className = 'char-desc';
     descInput.value = char.desc;
     descInput.placeholder = '特徴・口調・関係性など';
-    descInput.addEventListener('input', (e) => {
-      appData.characters[index].desc = e.target.value;
-      autoResize(e.target);
-      saveData();
-    });
-    card.appendChild(header);
-    card.appendChild(descInput);
+    descInput.addEventListener('input', (e) => { appData.characters[index].desc = e.target.value; autoResize(e.target); saveData(); });
+    card.appendChild(header); card.appendChild(descInput);
     charListEl.appendChild(card);
     autoResize(descInput);
   });
@@ -672,14 +628,14 @@ function renderCharacters() {
 
 function addCharacter() {
   appData.characters.push({ name: '', desc: '' });
-  renderCharacters();
-  saveData();
+  renderCharacters(); saveData();
   const names = charListEl.querySelectorAll('.char-name');
   if (names.length > 0) names[names.length - 1].focus();
 }
 
 function updateCharCount() {
-  const count = editorEl.value.replace(/\s/g, '').length;
+  const target = activeTab === 'main' ? editorEl : draftEl;
+  const count = target.value.replace(/\s/g, '').length;
   charCountEl.textContent = `${count.toLocaleString()} 文字`;
 }
 
@@ -699,10 +655,7 @@ function convertName() {
       hasSpreadTag = true;
       cleanedBlock = cleanedBlock.split(spreadTag).join('');
     }
-    const lines = cleanedBlock.split('\n').filter((line) => {
-      if (commentSymbol && line.trim().startsWith(commentSymbol)) return false;
-      return true;
-    });
+    const lines = cleanedBlock.split('\n').filter((line) => !(commentSymbol && line.trim().startsWith(commentSymbol)));
     const rejoined = lines.join('\n').trim();
     const speeches = rejoined ? rejoined.split(/\n{2,}/).map(s => s.trim()).filter(Boolean) : [];
     return { text: speeches.join('\n'), isSpread: isAllSpread || hasSpreadTag };
@@ -770,7 +723,8 @@ function exportText() {
     `\n====================\n【シナリオの流れ】\n====================\n${plotsText}`,
     `\n====================\n【登場キャラクター】\n====================\n${charsText}`,
     `\n====================\n【メモ】\n====================\n${appData.memo}`,
-    `\n====================\n【ネーム原文（INPUT）】\n====================\n${appData.body}`
+    `\n====================\n【本番ネーム（INPUT）】\n====================\n${appData.body}`,
+    `\n====================\n【練習書き（下書き）】\n====================\n${appData.draftBody}`
   ].join('\n');
 
   const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
@@ -788,10 +742,8 @@ startPageEl.addEventListener('change', convertName);
 commentCharEl.addEventListener('input', convertName);
 allSpreadEl.addEventListener('change', convertName);
 spreadTagEl.addEventListener('input', convertName);
-editorEl.addEventListener('input', () => {
-  updateCharCount();
-  saveData();
-});
+editorEl.addEventListener('input', () => { updateCharCount(); saveData(); });
+draftEl.addEventListener('input', () => { updateCharCount(); saveData(); });
 
 init();
   </script>
